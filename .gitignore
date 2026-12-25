@@ -1,0 +1,26 @@
+# Secrets
+.env
+*.pem
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# Terraform (state can contain secrets)
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+
+# Raw API data stays private
+data/raw/
+data/cache/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
