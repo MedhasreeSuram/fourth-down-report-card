@@ -1,0 +1,27 @@
+CREATE TABLE IF NOT EXISTS plays (
+    game_id                    TEXT     NOT NULL,
+    play_id                    INTEGER  NOT NULL,
+    season                     SMALLINT NOT NULL,
+    week                       SMALLINT NOT NULL,
+    season_type                TEXT     NOT NULL,
+    home_team                  TEXT     NOT NULL,
+    away_team                  TEXT     NOT NULL,
+    posteam                    TEXT,
+    defteam                    TEXT,
+    qtr                        SMALLINT,
+    down                       SMALLINT CHECK (down BETWEEN 1 AND 4),
+    ydstogo                    SMALLINT,
+    yardline_100               SMALLINT CHECK (yardline_100 BETWEEN 0 AND 100),
+    game_seconds_remaining     INTEGER,
+    score_differential         SMALLINT,
+    posteam_timeouts_remaining SMALLINT,
+    defteam_timeouts_remaining SMALLINT,
+    play_type                  TEXT,
+    yards_gained               SMALLINT,
+    fourth_down_converted      SMALLINT,
+    field_goal_result          TEXT,
+    kick_distance              SMALLINT,
+    result                     SMALLINT,
+    PRIMARY KEY (game_id, play_id)
+);
+CREATE INDEX IF NOT EXISTS plays_season_down ON plays (season, down);

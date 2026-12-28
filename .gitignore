@@ -24,3 +24,6 @@ data/cache/
 .vscode/
 .idea/
 .DS_Store
+.venv/
+data/
+.env
