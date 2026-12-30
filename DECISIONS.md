@@ -14,3 +14,18 @@ A crash during the database load rolls back the transaction, so the old data sta
 
 ## Day 2: Train/test split (Dec 29)
 - Split by season (train 2013-2022, tune 2023, test 2024-2025). Plays from the same game share a final outcome, so a random play split would leak the answer and inflate accuracy. Splitting by game would fix that but splitting by season also tests what I care about: predicting future seasons.
+
+
+## Day 3: Win Probability Model (Dec 30)
+
+I chose engineered logistic regression because it performed nearly as well as gradient boosting while being easier to interpret.
+
+2023 validation results:
+- Brier score: 0.1602
+- Log loss: 0.4781
+
+## Calibration
+
+The model is reasonably well calibrated on 2023. In the 50–60% bucket, it predicted a 54.7% win rate versus an actual 55.1%.
+
+The largest gap was 3 percentage points, suggesting the probabilities are generally reliable for evaluating fourth-down decisions.
