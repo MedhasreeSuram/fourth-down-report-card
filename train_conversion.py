@@ -61,8 +61,8 @@ def main():
         "ydstogo": [1, 5, 10],
         "yardline_100": [40, 40, 40],
     })
-    examples["log_ydstogo"] = np.log(examples["ydstogo"])        # fill this in
-    chances = model.predict_proba(examples[FEATURES])[:, 1]                        # fill this in
+    examples["log_ydstogo"] = np.log(examples["ydstogo"])
+    chances = model.predict_proba(examples[FEATURES])[:, 1]
     print(chances)
 
 
