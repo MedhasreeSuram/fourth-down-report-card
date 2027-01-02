@@ -37,3 +37,11 @@ The largest gap was 3 percentage points, suggesting the probabilities are genera
 - **Logistic regression** for conversion, using yards to go, its log and field position.
 - **Trained on 3rd and 4th downs** because 4th-down attempts are limited. Downside: the two situations are not identical.
 - 2023 fourth downs only, log loss: 0.6130 (4th-only training: 0.6179; same guess always: 0.6923). The gain from adding 3rd downs is small.
+
+
+## Day 5: Field goals and punts (Jan 1)
+
+- **Field goals:** logistic regression on kick distance. 2023 log loss 0.3512 vs. 0.4088 for the same guess always.
+- **Kick distance** is usually yards to score plus 18.
+- **Punts:** average opponent field position by punt location, simple and backed by many punts.
+- **Limits:** field goals ignore weather and kicker skill. The punt average skips plays where the punting team has the ball next (such as return touchdowns), and hides rare big plays.
