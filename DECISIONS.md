@@ -29,3 +29,11 @@ I chose engineered logistic regression because it performed nearly as well as gr
 The model is reasonably well calibrated on 2023. In the 50–60% bucket, it predicted a 54.7% win rate versus an actual 55.1%.
 
 The largest gap was 3 percentage points, suggesting the probabilities are generally reliable for evaluating fourth-down decisions.
+
+
+## Day 4: Saved model and conversion model (Dec 31)
+
+- **Saved the win probability model** with joblib so other code can use it without retraining.
+- **Logistic regression** for conversion, using yards to go, its log and field position.
+- **Trained on 3rd and 4th downs** because 4th-down attempts are limited. Downside: the two situations are not identical.
+- 2023 fourth downs only, log loss: 0.6130 (4th-only training: 0.6179; same guess always: 0.6923). The gain from adding 3rd downs is small.
